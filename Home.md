@@ -21,13 +21,7 @@ Welcome to the kawas wiki!
 
 
 ## Preface
-this is the test
-
-afasfsa
-asdfasdfas
-asfasfdas
-dfasdf
-asdfasfds
+Before you start to run codes, you need to understand what environment we have in [kawas](https://hpc.tiara.sinica.edu.tw/facilities/kawas/).
 
 
 ## CPU Examples
