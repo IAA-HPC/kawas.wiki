@@ -64,14 +64,14 @@ $ python3 configure.py --prob blast -b -hdf5 -h5double --hdf5_path=$HDF5_DIR --c
   Compilation command:          mpicxx  -I/software/opt/hdf5/1.12.1/openmpi/4.1.1/intel/2020u4/include -O3 -std=c++11 -ipo -xhost -inline-forceinline -qopenmp-simd -qopt-prefetch=4 -qoverride-limits -diag-disable=10441 -qopenmp -march=core-avx2
 ```
 
-It's better to remove '-xhost' compiler option, sinice kawas is installed AMD CPU. So, you could edit the 'Makefile' file directlly or modify the 'configure.py' python script. If you will make the athena binaray file for many times, you could modifiy the 'configure.py' file. otherwise, you could edit the 'Makefile' file.
+It's better to remove '-xhost' compiler option, sinice kawas is installed AMD CPU. So, you could edit the 'Makefile' file directlly or modify the 'configure.py' python script. If you will make the athena binaray file for many times, you could modifiy the 'configure.py' file. otherwise, you could just edit the 'Makefile' file.
 ```
 $ sed -i 's/-xhost //' Makefile
 or
 $ sed -i 's/-xhost //' configure.py
 ```
 
-If you only modify the 'configure.py', you need to rerun the previous "python3 configure.py" command. After you modify the Makefile file, you could start to compile the athena binaray.
+If you only modify the 'configure.py', you need to execute the previous "python3 configure.py" command to regenerate the 'Makefile'. After you modify or generate the 'Makefile', you could start to compile the athena binaray.
 ```
 $ make clean
 $ make
