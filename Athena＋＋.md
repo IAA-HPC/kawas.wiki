@@ -79,7 +79,7 @@ $ make
 This places the executable athena in the bin/ directory. Available configuration options are covered in [Configuring](https://github.com/PrincetonUniversity/athena/wiki/Configuring).
 
 # Running
-Once you have the athena binaray built, you are ready to run the simulation. Just copy the example initial condition file from the 'input' directory and modifiy it. In this example, I would like to use hdf5 instead of vtk and i would like to use larager dimension.
+Once you have the athena binaray built, you are ready to run the simulation. Just copy the example initial condition file from the 'input' directory and modifiy it. In this example, I would like to use hdf5 instead of vtk and use the larager dimensions.
 ```
 $ cp ./inputs/mhd/athinput.blast .
 $ sed -i 's/vtk /hdf5/' athinput.blast
