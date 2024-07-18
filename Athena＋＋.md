@@ -21,7 +21,7 @@ $ git checkout v24.0
 ```
 
 # Configuring and compiling
-Before compiling codes, please load modules you would like to use. The following example is using intel compiler, openmpi, hdf5 and fftw3 environment:
+Before compiling codes, please load environment modules you would like to use. The following example is using intel compiler, openmpi, hdf5 and fftw3 environment modules:
 ```
 $ module add intel/2020u4 openmpi/4.1.1 hdf5/1.12.1 fftw/3.3.10
 ```
