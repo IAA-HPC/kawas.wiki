@@ -81,6 +81,19 @@ $ sed -i 's/VTK/HDF5/' athinput.blast
 $ sed -i 's/64 /512/' athinput.blast
 ```
 
+I also add the meshblock into the athinput.blast file.
+```
+$ vi athinput.blast
+(omit)
+num_threads = 1         # Number of OpenMP threads per process
+
+<meshblock>
+nx1        = 32         # Number of zones per MeshBlock in X1-direction
+nx2        = 32         # Number of zones per MeshBlock in X2-direction
+nx3        = 32         # Number of zones per MeshBlock in X3-direction
+(omit)
+```
+
 You also need to create a PBS submission script, in order to run in kawas. The following example is using 128 cores in one node.
 ```
 $ vi submit.sh
