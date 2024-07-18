@@ -84,7 +84,7 @@ Once you have the athena binaray built, you are ready to run the simulation. Jus
 $ cp ./inputs/mhd/athinput.blast .
 $ sed -i 's/vtk /hdf5/' athinput.blast
 $ sed -i 's/VTK/HDF5/' athinput.blast
-$ sed -i 's/64 /512/' athinput.blast
+$ sed -i 's/64 /256/' athinput.blast
 ```
 
 I also add the meshblock into the athinput.blast file.
