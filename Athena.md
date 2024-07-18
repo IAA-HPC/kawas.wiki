@@ -22,7 +22,7 @@ $ module add intel/2020u4 openmpi/4.1.1 hdf5/1.12.1 fftw/3.3.10
 
 Athena++ is compiled from an automatically generated Makefile. From the top-level directory, the code can be configured as follows:
 ```
-$ python3 configure.py --prob blast -b --flux hlld -mpi -omp -hdf5 --hdf5_path=$HDF5_DIR --cxx icpc -mpi --mpiccmd mpicxx -fft -omp --cflag='-march=core-avx2'
+$ python3 configure.py --prob blast -b --flux hlld -mpi -omp -hdf5 --hdf5_path=$HDF5_DIR --cxx=icpc --mpiccmd mpicxx -fft --cflag='-march=core-avx2'
   Your Athena++ distribution has now been configured with the following options:
   Problem generator:            blast
   Coordinate system:            cartesian
