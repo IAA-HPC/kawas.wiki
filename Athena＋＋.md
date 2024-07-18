@@ -4,6 +4,7 @@
 - [Configuring and compiling](#configuring-and-compiling)
 - [Running](#running)
 - [Plotting](#plotting)
+- [Optimization using OpenMP](#optimization-using-openmp)
 
 # Downloading the code
 
@@ -163,3 +164,18 @@ $ python3 plot_slice.py /scratch/data/$USER/athena/Blast.out1.00010.athdf rho at
 
 The output should looks like below :
 ![image](https://github.com/user-attachments/assets/11fde78b-bcd9-4517-926c-605a54832b6b)
+
+# Optimization using OpenMP
+If you would like to run a bit faster, you could use more threads to run it. The following example is using 8 threads in one process. You need to modify the 'athinput.blast' input file. To change the 'num_threads' from 1 to 8.
+
+```
+num_threads = 8         # Number of OpenMP threads per process
+```
+And modify the submission script, to change mpi process from 128 to 16 and increase the ompthreads from 1 to 8. You also need to change the environment variable OMP_NUM_THREADS from 1 to 8.
+
+```
+#PBS -l select=1:ncpus=128:mpiprocs=16:ompthreads=8
+
+export OMP_NUM_THREADS=8
+```
+This change will help a bit to improve the performance.
