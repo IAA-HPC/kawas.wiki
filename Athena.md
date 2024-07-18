@@ -132,6 +132,7 @@ export OMP_NUM_THREADS=1
 
 WORKDIR=/scratch/data/$USER/athena
 
+rm -rf $WORKDIR
 mkdir -p $WORKDIR
 
 cp ./bin/athena $WORKDIR
