@@ -1,4 +1,10 @@
 
+##### Table of Contents  
+- [Downloading the code](#downloading-the-code)
+- [Configuring and compiling](#configuring-and-compiling)
+- [Running](#running)
+- [Plotting](#plotting)
+
 # Downloading the code
 
 To download the code using the standard command line Git, type:
