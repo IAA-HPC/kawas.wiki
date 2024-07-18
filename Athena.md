@@ -158,7 +158,7 @@ $ qsub submit.sh
 After you job is finished, you could use the Athena++ python source codes to plot image. 
 ```
 $ cd vis/python
-$ python3 plot_slice.py Blast.out1.00010.athdf rho athena_blast_10.png
+$ python3 plot_slice.py /scratch/data/$USER/athena/Blast.out1.00010.athdf rho athena_blast_10.png
 ```
 
 The output should looks like below :
