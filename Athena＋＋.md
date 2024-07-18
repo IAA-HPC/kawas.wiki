@@ -179,4 +179,4 @@ You also need to change the environment variable OMP_NUM_THREADS from 1 to 8.
 ```
 export OMP_NUM_THREADS=8
 ```
-This change will help a bit to improve the performance.
+Those changes will help a bit to improve the performance.
