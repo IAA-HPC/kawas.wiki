@@ -136,7 +136,7 @@ rm -rf $WORKDIR
 mkdir -p $WORKDIR
 
 cp ./bin/athena $WORKDIR
-cp ./inputs/mhd/athinput.blast $WORKDIR
+cp athinput.blast $WORKDIR
 
 cd $WORKDIR
 
