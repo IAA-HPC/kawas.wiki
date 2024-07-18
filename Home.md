@@ -30,6 +30,8 @@ xxxxxxxx
 ### Athena++
 [Athena++](https://github.com/PrincetonUniversity/athena) is a complete re-write of the [Athena](https://trac.princeton.edu/Athena/) astrophysical magnetohydrodynamics (MHD) code in C++. Compared to earlier versions, the Athena++ code has (1) much more flexible coordinate and grid options including adaptive mesh refinement (AMR), (2) new physics including general relativity, (3) significantly improved performance and scalability, and (4) improved source code clarity and modularity.
 
+[Check out running the Athena++ in kawas](https://github.com/IAA-HPC/kawas/wiki/Athena%EF%BC%8B%EF%BC%8B).
+
 ### FARGO3D
 xx
 
