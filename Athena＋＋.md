@@ -162,3 +162,4 @@ $ python3 plot_slice.py /scratch/data/$USER/athena/Blast.out1.00010.athdf rho at
 ```
 
 The output should looks like below :
+![image](https://github.com/user-attachments/assets/11fde78b-bcd9-4517-926c-605a54832b6b)
