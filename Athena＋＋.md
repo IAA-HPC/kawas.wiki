@@ -171,11 +171,12 @@ If you would like to run a bit faster, you could use more threads to run it. The
 ```
 num_threads = 8         # Number of OpenMP threads per process
 ```
-And modify the submission script, to change mpi process from 128 to 16 and increase the ompthreads from 1 to 8. You also need to change the environment variable OMP_NUM_THREADS from 1 to 8.
-
+And modify the submission script, to change mpi process from 128 to 16 and increase the ompthreads from 1 to 8.
 ```
 #PBS -l select=1:ncpus=128:mpiprocs=16:ompthreads=8
-
+```
+You also need to change the environment variable OMP_NUM_THREADS from 1 to 8.
+```
 export OMP_NUM_THREADS=8
 ```
 This change will help a bit to improve the performance.
