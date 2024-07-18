@@ -144,4 +144,15 @@ mpirun -machinefile $PBS_NODEFILE -np $NPROCS --mca opal_common_ucx_opal_mem_hoo
 ```
 
 Now, you could submit your job.
+```
+$ qsub submit.sh
+```
 
+# Plotting
+After you job is finished, you could use the Athena++ python source codes to plot image. 
+```
+$ cd vis/python
+$ python3 plot_slice.py Blast.out1.00010.athdf rho athena_blast_10.png
+```
+
+The output should looks like below :
