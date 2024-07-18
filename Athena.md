@@ -70,3 +70,64 @@ If you only modify the 'configure.py', you need to rerun the previous "python3 c
 $ make clean
 $ make
 ```
+This places the executable athena in the bin/ directory. Available configuration options are covered in [Configuring](https://github.com/PrincetonUniversity/athena/wiki/Configuring).
+
+# Running
+Once you have the athena binaray built, you are ready to run the simulation. Just copy the example initial condition file from the 'input' directory and modifiy it. In this example, I would like to use hdf5 instead of vtk and i would like to use larager dimension.
+```
+$ cp ./inputs/mhd/athinput.blast .
+$ sed -i 's/vtk /hdf5/' athinput.blast
+$ sed -i 's/VTK/HDF5/' athinput.blast
+$ sed -i 's/64 /512/' athinput.blast
+```
+
+You also need to create a PBS submission script, in order to run in kawas. The following example is using 128 cores in one node.
+```
+$ vi submit.sh
+#!/bin/bash
+###### Job name ######
+#PBS -N athena
+###### Output files ######
+#PBS -o athena.out
+#PBS -e athena.err
+###### Number of nodes and cores ######
+#PBS -l select=1:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=03:00:00
+###### Queue name ######
+#PBS -q ct128
+###### Sandbox ######
+#PBS -W sandbox=PRIVATE
+###### Specific the shell types ######
+#PBS -S /bin/bash
+
+###### Enter this job's working directory ######
+cd $PBS_O_WORKDIR
+
+###### Load modules to setup environment ######
+. /etc/profile.d/modules.sh
+module purge
+module add intel/2020u4 openmpi/4.1.1 hdf5/1.12.1 fftw/3.3.10
+
+###### Run your jobs with parameters ######
+if [ -n "$PBS_NODEFILE" ]; then
+  if [ -f $PBS_NODEFILE ]; then
+    NPROCS=`wc -l < $PBS_NODEFILE`
+  fi
+fi
+
+export OMP_NUM_THREADS=1
+
+WORKDIR=/scratch/data/$USER/athena
+
+mkdir -p $WORKDIR
+
+cp ./bin/athena $WORKDIR
+cp ./inputs/mhd/athinput.blast $WORKDIR
+
+cd $WORKDIR
+
+mpirun -machinefile $PBS_NODEFILE -np $NPROCS --mca opal_common_ucx_opal_mem_hooks 1 --mca pil ucu --mca bil ^tcp,openib --map-by l3cache ./athena -i athinput.blast
+```
+
+Now, you could submit your job.
+
