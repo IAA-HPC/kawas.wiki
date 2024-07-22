@@ -111,6 +111,7 @@ $ vi submit.sh
 #PBS -o athena.out
 #PBS -e athena.err
 ###### Number of nodes and cores ######
+#PBS -l place=scatter
 #PBS -l select=1:ncpus=128:mpiprocs=128:ompthreads=1
 #PBS -l walltime=03:00:00
 ###### Queue name ######
